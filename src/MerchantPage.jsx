@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { apiUrl } from "./api";
+import QRCode from "qrcode";
 
 export default function MerchantPage({ token, onSuccess }) {
   const [merchant, setMerchant] = useState(null);
@@ -23,6 +24,11 @@ export default function MerchantPage({ token, onSuccess }) {
   const [refundOrder, setRefundOrder] = useState(null);
   const [refundAmount, setRefundAmount] = useState("");
   const [refundReason, setRefundReason] = useState("");
+
+  // QR code state
+  const [qrOrderId, setQrOrderId] = useState("");
+  const [qrDataUrl, setQrDataUrl] = useState("");
+  const [qrLoading, setQrLoading] = useState(false);
 
   async function request(path, options = {}) {
     const response = await fetch(apiUrl(path), {
@@ -144,7 +150,36 @@ export default function MerchantPage({ token, onSuccess }) {
     }
   }
 
+  function getPaymentLink(order) {
+    const orderId = order.id || order._id;
+
+    if (!orderId) {
+      throw new Error("Order ID is missing. Please refresh your orders.");
+    }
+
+    return new URL(
+      `/?order=${encodeURIComponent(orderId)}`,
+      window.location.origin
+    ).toString();
+  }
+
   async function copyPaymentLink(order) {
+    try {
+      const link = getPaymentLink(order);
+      await navigator.clipboard.writeText(link);
+      setMessage("Customer payment link copied.");
+      setIsError(false);
+    } catch (error) {
+      setMessage(
+        error.message?.startsWith("Order ID")
+          ? error.message
+          : "Unable to copy the payment link. Please try again."
+      );
+      setIsError(true);
+    }
+  }
+
+  async function showOrderQR(order) {
     const orderId = order.id || order._id;
 
     if (!orderId) {
@@ -153,18 +188,33 @@ export default function MerchantPage({ token, onSuccess }) {
       return;
     }
 
-    const link = new URL(
-      `/?order=${encodeURIComponent(orderId)}`,
-      window.location.origin
-    ).toString();
+    // Hide the QR if the same order is already displayed.
+    if (qrOrderId === orderId && qrDataUrl) {
+      setQrOrderId("");
+      setQrDataUrl("");
+      return;
+    }
+
+    setQrLoading(true);
+    setMessage("");
+    setIsError(false);
 
     try {
-      await navigator.clipboard.writeText(link);
-      setMessage("Customer payment link copied.");
-      setIsError(false);
-    } catch {
-      setMessage(`Copy this payment link: ${link}`);
-      setIsError(false);
+      const paymentLink = getPaymentLink(order);
+
+      const qrImage = await QRCode.toDataURL(paymentLink, {
+        width: 240,
+        margin: 2,
+        errorCorrectionLevel: "M",
+      });
+
+      setQrOrderId(orderId);
+      setQrDataUrl(qrImage);
+    } catch (error) {
+      setMessage(error.message || "Unable to generate QR code.");
+      setIsError(true);
+    } finally {
+      setQrLoading(false);
     }
   }
 
@@ -377,6 +427,27 @@ export default function MerchantPage({ token, onSuccess }) {
       borderRadius: 10,
       background: "#fffbeb",
     },
+    qrContainer: {
+      display: "grid",
+      justifyItems: "center",
+      gap: 10,
+      padding: 16,
+      border: "1px solid #fed7aa",
+      borderRadius: 10,
+      background: "#fff",
+    },
+    qrImage: {
+      width: 220,
+      height: 220,
+      maxWidth: "100%",
+      objectFit: "contain",
+    },
+    qrLink: {
+      fontSize: 11,
+      color: "#78716c",
+      wordBreak: "break-all",
+      textAlign: "center",
+    },
   };
 
   if (loading) {
@@ -519,7 +590,8 @@ export default function MerchantPage({ token, onSuccess }) {
       <div style={styles.card}>
         <h3 style={styles.heading}>Payment orders</h3>
         <p style={styles.help}>
-          View payment orders, copy customer payment links, and process refunds.
+          View payment orders, copy customer payment links, display QR codes,
+          and process refunds.
         </p>
 
         {orders.length === 0 ? (
@@ -581,13 +653,56 @@ export default function MerchantPage({ token, onSuccess }) {
                   )}
 
                   {order.status === "CREATED" && (
-                    <button
-                      type="button"
-                      style={styles.secondary}
-                      onClick={() => copyPaymentLink(order)}
-                    >
-                      Copy customer payment link
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        style={styles.secondary}
+                        onClick={() => copyPaymentLink(order)}
+                      >
+                        Copy customer payment link
+                      </button>
+
+                      <button
+                        type="button"
+                        style={styles.secondary}
+                        onClick={() => showOrderQR(order)}
+                        disabled={qrLoading}
+                      >
+                        {qrLoading
+                          ? "Generating QR..."
+                          : qrOrderId === orderId && qrDataUrl
+                            ? "Hide QR Code"
+                            : "Show QR Code"}
+                      </button>
+
+                      {qrOrderId === orderId && qrDataUrl && (
+                        <div style={styles.qrContainer}>
+                          <strong>Scan to pay with KaasuPay</strong>
+
+                          <img
+                            src={qrDataUrl}
+                            alt={`Payment QR code for order ${order.merchantOrderId || orderId}`}
+                            style={styles.qrImage}
+                          />
+
+                          <span style={styles.muted}>
+                            Ask your customer to scan this QR code.
+                          </span>
+
+                          <div style={styles.qrLink}>
+                            {getPaymentLink(order)}
+                          </div>
+
+                          <button
+                            type="button"
+                            style={styles.secondary}
+                            onClick={() => copyPaymentLink(order)}
+                          >
+                            Copy payment link
+                          </button>
+                        </div>
+                      )}
+                    </>
                   )}
 
                   {canRefund && remaining > 0 && (
