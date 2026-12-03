@@ -7456,3 +7456,483 @@ textarea.kp-input {
     max-height: calc(100vh - 84px);
   }
 }
+
+/* ==========================================================================
+   STAFF CONSOLE   (paste at the END of App.css)
+   Hero banner, section cards, customer details grid, status pills,
+   adjustment cards and audit log. Uses the existing tokens, so it works
+   in light and dark mode. All class names start with "staff-".
+   ========================================================================== */
+.staff-page {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto 22px;
+}
+
+/* ---------- hero ---------- */
+.staff-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(125deg, var(--coin-soft) 0%, var(--surface) 62%, var(--coin-soft) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.staff-hero-main { display: flex; align-items: center; gap: 16px; min-width: 0; }
+
+.staff-hero-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--coin);
+  color: var(--ink);
+  font-size: 25px;
+  box-shadow: 0 8px 18px -6px rgba(128, 84, 56, 0.45);
+}
+
+.staff-hero h2 { font-size: 26px; color: var(--text); }
+
+.staff-hero h2::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--coin);
+}
+
+.staff-hero p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+
+.staff-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--coin-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.staff-role i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--jade);
+  box-shadow: 0 0 0 4px var(--jade-soft);
+}
+
+/* ---------- alerts ---------- */
+.staff-alert {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--coin);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: fade-in 0.2s ease-out;
+}
+
+.staff-alert.success { background: var(--jade-soft); border-left-color: var(--jade); color: var(--jade); }
+.staff-alert.error { background: var(--danger-soft); border-left-color: var(--danger); color: var(--danger); }
+
+.staff-inline-error { margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--danger); }
+
+/* ---------- section cards ---------- */
+.staff-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.staff-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.staff-card-head h3 { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+
+.staff-card-head h3::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coin);
+  box-shadow: 0 0 0 4px var(--coin-soft);
+}
+
+.staff-card-head p { margin: 4px 0 0 20px; font-size: 14px; color: var(--muted); }
+
+.staff-count {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--coin-soft);
+  color: var(--coin-deep);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- forms ---------- */
+.staff-form { display: grid; gap: 16px; }
+
+.staff-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.staff-field { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.staff-field > span { font-size: 13px; font-weight: 600; color: var(--text); }
+.staff-field-wide { grid-column: 1 / -1; }
+
+.staff-field input,
+.staff-field select,
+.staff-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.staff-field textarea { min-height: 76px; padding: 12px 14px; resize: vertical; }
+
+.staff-field input:hover,
+.staff-field select:hover,
+.staff-field textarea:hover { border-color: var(--coin); }
+
+.staff-field input:focus,
+.staff-field select:focus,
+.staff-field textarea:focus {
+  outline: none;
+  border-color: var(--coin-deep);
+  box-shadow: var(--ring);
+}
+
+.staff-field small { font-size: 12.5px; color: var(--faint); }
+
+.staff-search-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.staff-search-row .staff-field { flex: 1; min-width: 240px; }
+
+/* ---------- buttons ---------- */
+.staff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.staff-btn:disabled { opacity: 0.5; }
+
+.staff-btn.primary {
+  background: var(--coin);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 6px 14px -6px rgba(128, 84, 56, 0.6);
+}
+.staff-btn.primary:hover:not(:disabled) { background: #d69c6e; }
+
+.staff-btn.ghost { border-color: var(--line); background: var(--surface); color: var(--text); }
+.staff-btn.ghost:hover:not(:disabled) { border-color: var(--coin); background: var(--coin-soft); }
+
+.staff-btn.success { border-color: var(--jade); background: var(--jade-soft); color: var(--jade); }
+.staff-btn.success:hover:not(:disabled) { background: var(--jade); color: #fff; }
+
+.staff-btn.danger { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+.staff-btn.danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+
+.staff-btn.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
+.staff-btn.dark:hover:not(:disabled) { background: var(--ink-3); border-color: var(--ink-3); }
+
+:root[data-theme="dark"] .staff-btn.dark { border-color: var(--coin); background: var(--coin); color: var(--ink); }
+
+@media (hover: hover) {
+  .staff-btn:hover:not(:disabled) { transform: translateY(-2px); }
+}
+
+.staff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---------- customer details ---------- */
+.staff-customer {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 2px dashed var(--line);
+}
+
+.staff-customer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.staff-customer-head h4 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coin-deep);
+}
+
+.staff-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 24px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.staff-detail { display: grid; gap: 4px; min-width: 0; }
+
+.staff-detail small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.staff-detail strong { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+
+.staff-detail.balance strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--coin-deep);
+}
+
+.staff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.staff-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.staff-pill.active { background: var(--jade-soft); color: var(--jade); }
+.staff-pill.frozen { background: var(--danger-soft); color: var(--danger); }
+
+.staff-freeze-reason {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 13.5px;
+}
+
+.staff-action-box { margin-top: 18px; }
+
+/* ---------- pending adjustments ---------- */
+.staff-list { display: grid; gap: 14px; }
+
+.staff-adjustment {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.staff-adjustment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--coin);
+}
+
+.staff-adjustment.credit::before { background: var(--jade); }
+.staff-adjustment.debit::before { background: var(--danger); }
+.staff-adjustment:hover { border-color: #d9d2c8; box-shadow: var(--shadow-sm); }
+:root[data-theme="dark"] .staff-adjustment:hover { border-color: var(--faint); }
+
+.staff-adjustment-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.staff-amount {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.staff-amount.credit { color: var(--jade); }
+.staff-amount.debit { color: var(--danger); }
+
+.staff-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.staff-badge.credit { background: var(--jade-soft); color: var(--jade); }
+.staff-badge.debit { background: var(--danger-soft); color: var(--danger); }
+
+.staff-adjustment .staff-details { margin-bottom: 16px; padding: 14px 16px; }
+
+/* ---------- empty / loading ---------- */
+.staff-empty {
+  padding: 36px 18px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-lg);
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- audit log ---------- */
+.staff-audit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  padding: 14px 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.staff-audit-row:first-child { border-top: 0; }
+.staff-audit-row:hover { background: var(--paper); }
+
+.staff-audit-action {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--coin-soft);
+  color: var(--coin-deep);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.staff-audit-time { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+
+.staff-audit-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.staff-audit-meta b { color: var(--text); font-weight: 600; }
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .staff-hero { padding: 20px 18px; }
+  .staff-hero-icon { width: 46px; height: 46px; border-radius: 14px; font-size: 21px; }
+  .staff-hero h2 { font-size: 22px; }
+  .staff-card { padding: 20px 18px; }
+  .staff-form-grid { grid-template-columns: 1fr; }
+  .staff-search-row .staff-btn,
+  .staff-actions .staff-btn,
+  .staff-card-head .staff-btn { width: 100%; }
+  .staff-audit-row { grid-template-columns: 1fr; }
+}
+
+/* Staff role management */
+.staff-action-box h4 {
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coin-deep);
+}
+
+.staff-action-box > p {
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.staff-action-box > p strong { color: var(--text); }
+
+.staff-action-box .staff-field { margin-bottom: 14px; }
+
+/* separate the role section from the freeze/unlock controls */
+.staff-actions + .staff-action-box,
+.staff-action-box + .staff-action-box {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 2px dashed var(--line);
+}

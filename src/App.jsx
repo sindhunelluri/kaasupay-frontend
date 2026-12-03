@@ -9,6 +9,7 @@ import RecentContacts, { getRecentContacts } from "./RecentContacts.jsx";
 import AutoPayPage from "./AutoPayPage";
 import MerchantPage from "./MerchantPage";
 import MerchantPayPage from "./MerchantPayPage";
+import StaffPage from "./StaffPage";
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
@@ -130,7 +131,10 @@ const [accountLoading, setAccountLoading] = useState(false);
     { name: "AutoPay", icon: "calendar-clock" },
     { name: "Merchant Payments", icon: "card" },
     //{ name: "Notifications", icon: "bell" },
-    { name: "Security & PIN", icon: "shield" }
+    { name: "Security & PIN", icon: "shield" },
+    ...(user?.staffRole
+      ? [{ name: "Staff Console", icon: "shield" }]
+      : [])
 
   ];
 
@@ -1248,6 +1252,13 @@ if (!token) {
   <MerchantPage
     token={token}
     onSuccess={refreshWalletData}
+  />
+)}
+
+{activePage === "Staff Console" && user?.staffRole && (
+  <StaffPage
+    token={token}
+    staffRole={user.staffRole}
   />
 )}
 
